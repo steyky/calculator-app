@@ -1,0 +1,31 @@
+# Имя нашего рабочего процесса
+name: CI
+
+# Это событие, которое запустит наш робота
+# В данном случае, при отправке изменений (push) в любую ветку (branches)
+on: [push]
+
+# Здесь описывается, что именно нужно сделать
+jobs:
+  # Название задания (может быть любым)
+  test:
+    # Операционная система, на которой запустятся наши команды
+    runs-on: ubuntu-latest
+    # Список шагов, которые будут выполнены
+    steps:
+      # Шаг 1: Скачать код из репозитория в виртуальную машину робота
+      - uses: actions/checkout@v4
+      # Шаг 2: Установить Python на виртуальную машину
+      - name: Установка Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+      # Шаг 3: Установить линтер flake8
+      - name: Установка зависимостей
+        run: pip install flake8
+      # Шаг 4: Запустить проверку линтером (flake8)
+      - name: Проверка линтером (flake8)
+        run: flake8 calculator.py test_calculator.py
+      # Шаг 5: Запустить тесты (unittest)
+      - name: Запуск тестов
+        run: python -m unittest test_calculator.py
